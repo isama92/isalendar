@@ -108,7 +108,15 @@ php artisan migrate --seed --seeder=DeployerSeeder
 npm run dev
 ```
 
-6. Open `https://isalendar.test` and create the administrator account.
+6. In another terminal, start the queue worker. Calendar syncs are queued jobs, so nothing is imported without it:
+
+```bash
+php artisan horizon
+```
+
+7. Open `https://isalendar.test` and create the administrator account.
+
+Automatic syncs only run in production. To sync your Google calendars locally, run `php artisan app:synchronize:google` while Horizon is running.
 
 To catch emails locally, set `MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1` and `MAIL_PORT=2525`. Run `composer ci:check` to run the tests and style checks.
 

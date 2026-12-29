@@ -72,6 +72,7 @@ Calendar events belonging to a specific calendar. Properties include:
 - Keep `DB_CONNECTION=mysql`, even though the local server is MariaDB. Laravel picks the schema dump by connection name and only `database/schema/mysql-schema.sql` exists, so migrating a new database fails with `mariadb`.
 - To rebuild the local database, run `php artisan migrate:fresh --seed --seeder=DeployerSeeder`. This deletes all local data. Without the seeder there are no roles, and creating the first user on `/setup` fails.
 - Loading the schema dump needs the `mysql` command. Flock ships it in `~/.local/share/flock/services/mariadb/<version>/bin`, which is not on PATH by default.
+- Calendar syncs are queued jobs, so nothing is imported unless `php artisan horizon` is running. Flock does not start it. The scheduled sync only runs in production, so use `php artisan app:synchronize:google` locally.
 - The test suite uses a separate database called `testing`, which must exist.
 - CI and production run MySQL 8.0, so avoid MariaDB-only SQL and treat CI as the final check.
 - If the tests run out of memory, use `php -d memory_limit=-1 vendor/bin/pest`.
