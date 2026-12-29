@@ -161,7 +161,7 @@ const TimePicker = ({
                                 </div>
                                 <div
                                     ref={hourRef}
-                                    className="scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 dark:scrollbar-track-gray-700 dark:scrollbar-thumb-gray-600 mt-2 max-h-48 overflow-y-auto"
+                                    className="mt-2 max-h-48 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 overflow-y-auto dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-700"
                                 >
                                     {hours.map(hour => (
                                         <button
@@ -189,7 +189,7 @@ const TimePicker = ({
                                 </div>
                                 <div
                                     ref={minuteRef}
-                                    className="scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 dark:scrollbar-track-gray-700 dark:scrollbar-thumb-gray-600 mt-2 max-h-48 overflow-y-auto"
+                                    className="mt-2 max-h-48 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 overflow-y-auto dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-700"
                                 >
                                     {minutes.map(minute => (
                                         <button
@@ -217,7 +217,7 @@ const TimePicker = ({
                                 </div>
                                 <div
                                     ref={periodRef}
-                                    className="scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-300 dark:scrollbar-track-gray-700 dark:scrollbar-thumb-gray-600 mt-2 max-h-48 overflow-y-auto"
+                                    className="mt-2 max-h-48 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 overflow-y-auto dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-700"
                                 >
                                     {periods.map(period => (
                                         <button
