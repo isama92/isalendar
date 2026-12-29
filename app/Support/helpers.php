@@ -13,6 +13,8 @@ if (! function_exists('ensure')) {
      * @return TEnsureOfType
      *
      * @throws UnexpectedValueException
+     *
+     * @SuppressWarnings("PHPMD.MissingImport")
      */
     function ensure(mixed $value, array|string $type): mixed
     {

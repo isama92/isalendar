@@ -21,11 +21,12 @@
         "spatie/laravel-permission": "^6.25",
         "spatie/laravel-queueable-action": "^2.17.1",
         "staudenmeir/eloquent-has-many-deep": "^1.22.1",
+        "symfony/html-sanitizer": "^8.2",
         "tightenco/ziggy": "^2.7",
         "torann/geoip": "^3.0.11"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^4.4.6",
+        "barryvdh/laravel-debugbar": "^4.4.5",
         "defstudio/pest-plugin-laravel-expectations": "^2.6.2",
         "driftingly/rector-laravel": "^2.7.3",
         "ergebnis/composer-normalize": "^2.59",
@@ -41,7 +42,7 @@
         "nunomaduro/collision": "^8.10",
         "pestphp/pest": "^5.3.7",
         "pestphp/pest-plugin-rector": "^5.1.0",
-        "phpmd/phpmd": "^2.15",
+        "phpmd/phpmd": "^3.0",
         "phpstan/extension-installer": "^1.4.4",
         "phpstan/phpstan": "^2.4.1",
         "rector/rector": "^2.9.4",
@@ -72,6 +73,14 @@
             "phpstan/extension-installer": true
         },
         "optimize-autoloader": true,
+        "policy": {
+            "cooldown": {
+                "period": "3 days",
+                "ignore": [
+                    "roave/security-advisories"
+                ]
+            }
+        },
         "preferred-install": "dist",
         "sort-packages": true
     },
@@ -118,7 +127,7 @@
             "npm run format"
         ],
         "lint:check": "pint --test",
-        "mess": "phpmd . ansi phpmd.ruleset.xml --exclude 'tests/*,vendor/*,node_modules/*,storage/*'",
+        "mess": "phpmd analyze . --format ansi --ruleset phpmd.ruleset.xml --exclude 'tests/*' --exclude 'vendor/*' --exclude 'node_modules/*' --exclude 'storage/*' --no-progress",
         "refactor": "rector process",
         "refactor:check": "rector process --dry-run",
         "static": [
