@@ -1,4 +1,13 @@
 <laravel-boost-guidelines>
+=== .ai/flock rules ===
+
+## Flock
+
+- When Flock is running on this machine (`flock status`), it serves this app on a `.test` domain (`https://<folder>.test` by default). Use the `site_info` tool of Flock's MCP server, or `flock sites`, for the exact URL. Don't run `php artisan serve`.
+- Run `php`, `composer`, `node` and `npm` as usual: Flock's shims pick the versions this project uses.
+- When code uses a PHP extension (imagick, intl, ...), require it in composer.json: `composer require ext-<name>:*`, so every machine and server installing the project needs it too.
+- If other guidelines describe a different local development server, follow them only when Flock isn't the one serving this app.
+
 === .ai/isalendar rules ===
 
 ## Application Domain
@@ -77,13 +86,16 @@ Calendar events belonging to a specific calendar. Properties include:
 - **Bilingual Support**: Full internationalization in English and Italian
 - **Background Jobs**: Uses Laravel Horizon for queue management and calendar synchronization
 
-## Local Development (lerd)
+## Local Development (Flock)
 
-- This application runs locally on lerd at https://isalendar.test. Laravel Sail is NOT used locally; do not run `./vendor/bin/sail`.
-- Run commands directly, lerd provides them on PATH: `php artisan migrate`, `composer install`, `npm install`, `node --version`.
-- MySQL (`lerd-mysql`) and Redis (`lerd-redis`) are lerd services configured in `.env`.
-- The lerd `php` wrapper runs inside a container: it does not pass exported shell env vars through (put values in `.env`), and `127.0.0.1` inside it is not the host.
-- lerd's PHP CLI has `memory_limit=128M`. Some tests (e.g. `SaveUserPhotoTest`) need more: run the suite with `php -d memory_limit=-1 vendor/bin/pest` if it runs out of memory.
+- This application runs locally on Flock at https://isalendar.test. Laravel Sail is NOT used locally; do not run `./vendor/bin/sail`.
+- MariaDB (port 3306), Valkey (port 6379, used as Redis) and the mail catcher (SMTP on port 2525) are Flock services configured in `.env`.
+- Keep `DB_CONNECTION=mysql`, even though the local server is MariaDB. Laravel picks the schema dump by connection name and only `database/schema/mysql-schema.sql` exists, so migrating a new database fails with `mariadb`.
+- To rebuild the local database, run `php artisan migrate:fresh --seed --seeder=DeployerSeeder`. This deletes all local data. Without the seeder there are no roles, and creating the first user on `/setup` fails.
+- Loading the schema dump needs the `mysql` command. Flock ships it in `~/.local/share/flock/services/mariadb/<version>/bin`, which is not on PATH by default.
+- The test suite uses a separate database called `testing`, which must exist.
+- CI and production run MySQL 8.0, so avoid MariaDB-only SQL and treat CI as the final check.
+- If the tests run out of memory, use `php -d memory_limit=-1 vendor/bin/pest`.
 - **NPM Development Server**: Vite (`npm run dev`) is expected to be running. DO NOT run `npm run build` as changes are automatically hot-reloaded by Vite.
 
 ## Code Formatting
@@ -333,7 +345,7 @@ Before relying on a package's API, confirm its installed version:
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain — don't wait until you're stuck.
 
 ## Conventions
 
@@ -468,6 +480,23 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
 
+=== laravel/v13 rules ===
+
+# Laravel 13
+
+- Use `search-docs` for version-specific Laravel documentation and code examples before changes that depend on Laravel APIs or behavior.
+- This project uses the streamlined Laravel 11+ structure: register middleware, exceptions, and routing in `bootstrap/app.php` and service providers in `bootstrap/providers.php`. There is no `app/Http/Kernel.php` or `app/Console/Kernel.php`, and commands in `app/Console/Commands/` auto-register.
+
+## Database
+
+- When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
+
+- Laravel allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
+
+### Models
+
+- Casts can and likely should be set in a `casts()` method on a model rather than the `$casts` property. Follow existing conventions from other models.
+
 === pint/core rules ===
 
 # Laravel Pint Code Formatter
@@ -495,5 +524,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 # Inertia + React
 
 - IMPORTANT: Activate `inertia-react-development` when working with Inertia React client-side patterns.
+
+=== spatie/laravel-data/core rules ===
+
+## Laravel Data
+
+- `spatie/laravel-data` creates typed data objects that are used as request input, DTOs and API or Inertia resources, with validation, casting, transformation and TypeScript generation.
+- Always activate the `laravel-data-development` skill when working with classes that extend `Spatie\LaravelData\Data`, `Dto` or `Resource`, or with code that calls `::from()`, `::collect()` or `::validateAndCreate()` on them.
+- If the skill is unavailable, read `vendor/spatie/laravel-data/resources/boost/skills/laravel-data-development/SKILL.md` before making changes.
 
 </laravel-boost-guidelines>

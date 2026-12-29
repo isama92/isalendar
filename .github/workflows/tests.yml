@@ -24,8 +24,9 @@ jobs:
     timeout-minutes: 15
     if: github.event_name != 'pull_request' || ! github.event.pull_request.draft
 
-    # MySQL rather than an in-memory sqlite swap: development (lerd) and production both
-    # run MySQL, and phpunit.xml already points the suite at a database called `testing`.
+    # MySQL rather than an in-memory sqlite swap: production runs MySQL (local
+    # development uses MariaDB), and phpunit.xml already points the suite at a database
+    # called `testing`.
     services:
       mysql:
         image: mysql:8.0

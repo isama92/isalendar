@@ -85,6 +85,33 @@ The first time the container starts, it will automatically:
 - Run database migrations
 - Optimize the application for production
 
+## Local Development
+
+Local development uses Flock, which serves the app at `https://isalendar.test`. You need PHP 8.5, Node 24, MariaDB or MySQL, and Valkey or Redis.
+
+1. Create two databases, `laravel` for the app and `testing` for the test suite.
+2. Make sure the `mysql` command is on your PATH, because the first migration loads a schema dump with it. Flock keeps it in `~/.local/share/flock/services/mariadb/<version>/bin`.
+3. Install the dependencies and create the `.env` file:
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
+
+4. In `.env`, set `APP_URL=https://isalendar.test` and check the `DB_*` and `REDIS_*` values. Keep `DB_CONNECTION=mysql`, even with MariaDB.
+5. Create the tables, roles and calendar providers, then start Vite:
+
+```bash
+php artisan migrate --seed --seeder=DeployerSeeder
+npm run dev
+```
+
+6. Open `https://isalendar.test` and create the administrator account.
+
+To catch emails locally, set `MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1` and `MAIL_PORT=2525`. Run `composer ci:check` to run the tests and style checks.
+
 ## Authentication
 
 ### OIDC Configuration

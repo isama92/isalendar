@@ -1,7 +1,6 @@
 ### Laravel ###
 .env*
 !.env.herd
-!.env.lerd
 !.env.sail
 !.env.ci
 !.env.example
@@ -15,9 +14,6 @@
 /compose.override.yml
 Homestead.json
 Homestead.yaml
-
-### Lerd ###
-/.lerd.local.yaml
 
 ### Composer ###
 /vendor
@@ -55,3 +51,4 @@ Thumbs.db
 /ray.php
 /.phpactor.json
 /coverage
+/.playwright-mcp
