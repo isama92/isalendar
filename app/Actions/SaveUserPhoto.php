@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Gd\Driver as GdDriver;
+use Intervention\Image\Encoders\WebpEncoder;
 use Intervention\Image\ImageManager;
 
 class SaveUserPhoto
@@ -18,9 +19,9 @@ class SaveUserPhoto
 
         $manager = new ImageManager(new GdDriver);
 
-        $encoded = $manager->read($photo->getRealPath())
+        $encoded = $manager->decodePath($photo->getRealPath())
             ->scale(width: 128)
-            ->toWebp();
+            ->encode(new WebpEncoder);
 
         $disk->put($user->photo_path, (string) $encoded);
     }

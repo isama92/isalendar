@@ -5,7 +5,7 @@ const Paginator = ({ table }) => {
         return null;
     }
 
-    const currentPage = table.getState().pagination.pageIndex;
+    const currentPage = table.state.pagination.pageIndex;
     const pageCount = table.getPageCount();
 
     const getPageNumbers = () => {
@@ -57,12 +57,12 @@ const Paginator = ({ table }) => {
                     <p className="text-sm text-gray-700 dark:text-gray-300">
                         {__('pagination.showing')}{' '}
                         <span className="font-medium">
-                            {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1}
+                            {table.state.pagination.pageIndex * table.state.pagination.pageSize + 1}
                         </span>{' '}
                         {__('pagination.to')}{' '}
                         <span className="font-medium">
                             {Math.min(
-                                (table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize,
+                                (table.state.pagination.pageIndex + 1) * table.state.pagination.pageSize,
                                 table.getFilteredRowModel().rows.length
                             )}
                         </span>{' '}

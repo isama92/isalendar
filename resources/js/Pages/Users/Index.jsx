@@ -2,6 +2,7 @@ import Paginator from '@/Components/Tables/Paginator';
 import Table from '@/Components/Tables/Table';
 import Modal from '@/Components/UI/Modal';
 import { formatDate } from '@/Utils/date';
+import { listTableFeatures } from '@/Utils/tableFeatures';
 import {
     ArrowPathIcon,
     EyeIcon,
@@ -12,13 +13,7 @@ import {
     UserGroupIcon,
 } from '@heroicons/react/24/solid';
 import { Link, router } from '@inertiajs/react';
-import {
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    useReactTable,
-} from '@tanstack/react-table';
+import { useTable } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
 
 const Index = ({ users, roles, currentUser }) => {
@@ -155,7 +150,8 @@ const Index = ({ users, roles, currentUser }) => {
         [roles, currentUser.id]
     );
 
-    const table = useReactTable({
+    const table = useTable({
+        features: listTableFeatures,
         data: users,
         columns,
         state: {
@@ -166,10 +162,6 @@ const Index = ({ users, roles, currentUser }) => {
         onSortingChange: setSorting,
         onColumnFiltersChange: setColumnFilters,
         onPaginationChange: setPagination,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
     });
 
     return (

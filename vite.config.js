@@ -17,7 +17,7 @@ export default defineConfig({
         alias: [
             {
                 find: '@',
-                replacement: resolve(__dirname, 'resources/js'),
+                replacement: resolve(import.meta.dirname, 'resources/js'),
             },
         ],
     },

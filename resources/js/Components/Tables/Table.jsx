@@ -72,7 +72,7 @@ const Table = ({ table, emptyMessage, emptyIcon: EmptyIcon }) => {
                             <tbody className="divide-y divide-gray-200 bg-white dark:divide-white/10 dark:bg-gray-900">
                                 {table.getRowModel().rows.map(row => (
                                     <tr key={row.id} className="even:bg-gray-50 dark:even:bg-gray-800/50">
-                                        {row.getVisibleCells().map((cell, index) => (
+                                        {row.getAllCells().map((cell, index) => (
                                             <td
                                                 key={cell.id}
                                                 className={clsx(

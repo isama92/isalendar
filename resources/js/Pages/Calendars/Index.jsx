@@ -2,6 +2,7 @@ import Paginator from '@/Components/Tables/Paginator';
 import Table from '@/Components/Tables/Table';
 import Modal from '@/Components/UI/Modal';
 import { formatDateTime } from '@/Utils/date.js';
+import { listTableFeatures } from '@/Utils/tableFeatures';
 import {
     ArrowPathIcon,
     CalendarIcon,
@@ -13,13 +14,7 @@ import {
     XMarkIcon,
 } from '@heroicons/react/24/solid';
 import { Link, router } from '@inertiajs/react';
-import {
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    useReactTable,
-} from '@tanstack/react-table';
+import { useTable } from '@tanstack/react-table';
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';
 
@@ -157,7 +152,8 @@ const Index = ({ calendars, providers }) => {
         []
     );
 
-    const table = useReactTable({
+    const table = useTable({
+        features: listTableFeatures,
         data: calendars,
         columns,
         state: {
@@ -168,10 +164,6 @@ const Index = ({ calendars, providers }) => {
         onSortingChange: setSorting,
         onColumnFiltersChange: setColumnFilters,
         onPaginationChange: setPagination,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
     });
 
     return (
