@@ -234,6 +234,6 @@ describe('Validation', function (): void {
 
         $event = Event::where('title', 'Test Event')->sole();
 
-        expect($event->description)->toBe('<p>Hello</p>alert("xss")<strong>World</strong>Test');
+        expect($event->description)->toBe('<p>Hello</p><strong>World</strong>Test');
     });
 });

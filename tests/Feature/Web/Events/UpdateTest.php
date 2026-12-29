@@ -275,6 +275,6 @@ describe('Validation', function (): void {
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
-        expect($event->fresh()->description)->toBe('<p>Hello</p>alert("xss")<strong>World</strong>Test');
+        expect($event->fresh()->description)->toBe('<p>Hello</p><strong>World</strong>Test');
     });
 });
