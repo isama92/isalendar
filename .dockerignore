@@ -44,6 +44,7 @@ yarn-error.log
 # Laravel development
 storage/app/*
 storage/debugbar
+storage/inertia-devtools
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/testing/*
