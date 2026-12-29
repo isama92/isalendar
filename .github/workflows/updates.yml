@@ -94,6 +94,16 @@ jobs:
           npx --yes npm-check-updates@23.1.1 -u --target semver --cooldown 3 --install always
           npm update
 
+      # A newer Rector or formatter can want rewrites the old one did not, and ci:check only
+      # looks. The fixes are applied here so the checks can continue, but they never leave
+      # this job: `pull-request` takes only the manifests, and autofix.yml applies the same
+      # fixes on the pull request itself. That needs UPDATES_TOKEN, see below.
+      - name: Apply Rector and formatting fixes
+        run: |
+          composer refactor
+          composer lint
+          git diff --stat -- . ':!composer.*' ':!package*.json'
+
       # Built before the checks because the feature tests need the Vite manifest, and
       # because native packages (tailwind oxide, lightningcss) are what an update breaks.
       - name: Build assets
@@ -175,6 +185,7 @@ jobs:
             semver` then `npm update`. Neither ecosystem crosses a major version.
 
             `npm run build` and `composer ci:check` both passed on these versions before
-            this pull request was opened.
+            this pull request was opened, after applying any Rector and formatting fixes.
+            autofix.ci adds those fixes here as a separate commit.
           labels: dependencies
           assignees: isama92
