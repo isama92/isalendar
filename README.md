@@ -100,7 +100,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-4. In `.env`, set `APP_URL=https://isalendar.test` and check the `DB_*` and `REDIS_*` values. Keep `DB_CONNECTION=mysql`, even with MariaDB.
+4. The values in `.env` match a default Flock setup. Change the `APP_URL`, `DB_*`, `REDIS_*` and `MAIL_*` values if yours is different. Keep `DB_CONNECTION=mysql`, even with MariaDB.
 5. Create the tables, roles and calendar providers, then start Vite:
 
 ```bash
@@ -118,7 +118,7 @@ php artisan horizon
 
 Automatic syncs only run in production. To sync your Google calendars locally, run `php artisan app:synchronize:google` while Horizon is running.
 
-To catch emails locally, set `MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1` and `MAIL_PORT=2525`. Run `composer ci:check` to run the tests and style checks.
+Emails go to Flock's mail catcher on port 2525. Without one, set `MAIL_MAILER=log` to write them to the log instead. Run `composer ci:check` to run the tests and style checks.
 
 ## Authentication
 
