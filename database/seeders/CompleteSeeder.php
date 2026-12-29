@@ -43,7 +43,7 @@ class CompleteSeeder extends Seeder
 
         return User::factory(19)
             ->create()
-            ->each(fn (User $user) => $user->assignRole(Role::USER))
+            ->each(fn (User $user): User => $user->assignRole(Role::USER))
             ->prepend($user);
     }
 

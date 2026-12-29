@@ -5,6 +5,9 @@
 # to match, so declared and installed versions do not drift apart. None of these cross a
 # major version; that stays a manual decision.
 #
+# Releases younger than 3 days are skipped: `policy.cooldown` in composer.json,
+# `min-release-age` in .npmrc and `--cooldown` for npm-check-updates.
+#
 # Two jobs on purpose. `update` installs freshly released, unreviewed packages and runs
 # their install scripts, so it gets a read-only token and no persisted credentials.
 # `pull-request` holds the write permissions but runs no dependency code: it only takes
@@ -88,7 +91,7 @@ jobs:
       # unreviewed release.
       - name: Update npm dependencies
         run: |
-          npx --yes npm-check-updates@23.1.1 -u --target semver --install always
+          npx --yes npm-check-updates@23.1.1 -u --target semver --cooldown 3 --install always
           npm update
 
       # Built before the checks because the feature tests need the Vite manifest, and

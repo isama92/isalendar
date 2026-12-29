@@ -6,6 +6,7 @@ import EventDateTime from '@/Components/UI/EventDateTime';
 import Modal from '@/Components/UI/Modal';
 import ProviderLogo from '@/Components/UI/ProviderLogo';
 import { DATE_FORMAT, formatWithFormat, formatWithFormatAndTimezone, getTimezoneOffset } from '@/Utils/date';
+import { listTableFeatures } from '@/Utils/tableFeatures';
 import {
     CalendarIcon,
     CheckIcon,
@@ -17,13 +18,7 @@ import {
     XMarkIcon,
 } from '@heroicons/react/24/solid';
 import { Link, router } from '@inertiajs/react';
-import {
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    useReactTable,
-} from '@tanstack/react-table';
+import { useTable } from '@tanstack/react-table';
 import dayjs from 'dayjs';
 import { useMemo, useState } from 'react';
 
@@ -167,7 +162,8 @@ const Index = ({ events, calendars }) => {
         []
     );
 
-    const table = useReactTable({
+    const table = useTable({
+        features: listTableFeatures,
         data: events,
         columns,
         state: {
@@ -178,10 +174,6 @@ const Index = ({ events, calendars }) => {
         onSortingChange: setSorting,
         onColumnFiltersChange: setColumnFilters,
         onPaginationChange: setPagination,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
     });
 
     return (

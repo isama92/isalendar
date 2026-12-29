@@ -41,6 +41,28 @@ it('creates an event', function (): void {
         ->created_by_connector_id->toBe($connector->id);
 });
 
+it('removes unsafe attributes from an imported description', function (): void {
+    $calendar = calendarFactory()->create();
+    $connector = $calendar->connectors()->first();
+    $googleEventData = GoogleEventData::from([
+        'id' => 'ev',
+        'creatorId' => $connector->external_id,
+        'status' => Status::CONFIRMED,
+        'updatedAt' => now(),
+        'summary' => 'Event',
+        'timezone' => 'Europe/Amsterdam',
+        'startDateTime' => now()->toDateTimeString(),
+        'startDate' => null,
+        'endDateTime' => now()->addMinute()->toDateTimeString(),
+        'endDate' => null,
+        'description' => '<p onmouseover="alert(1)">Details</p>',
+    ]);
+
+    app(SaveEvent::class)->execute($connector, $calendar, $googleEventData);
+
+    expect(Event::sole()->description)->toBe('<p>Details</p>');
+});
+
 it('updates an event when remote updatedAt is after local updated_at', function (): void {
     $oldEvent = eventFactory()
         ->state([

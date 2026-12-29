@@ -6,6 +6,10 @@
     "guidelines": true,
     "mcp": true,
     "nightwatch": false,
+    "packages": [
+        "spatie/laravel-data",
+        "barryvdh/laravel-debugbar"
+    ],
     "sail": false,
     "skills": [
         "infer-conventions",
@@ -14,6 +18,8 @@
         "configuring-horizon",
         "socialite-development",
         "inertia-react-development",
-        "tailwindcss-development"
+        "tailwindcss-development",
+        "laravel-data-development",
+        "debug-using-debugbar"
     ]
 }

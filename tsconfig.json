@@ -22,9 +22,8 @@
         "noUncheckedIndexedAccess": true,
 
         /* Path aliases */
-        "baseUrl": ".",
         "paths": {
-            "@/*": ["resources/js/*"]
+            "@/*": ["./resources/js/*"]
         }
     },
     "include": ["resources/js/**/*"],

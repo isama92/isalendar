@@ -66,12 +66,16 @@ Calendar events belonging to a specific calendar. Properties include:
 - **Bilingual Support**: Full internationalization in English and Italian
 - **Background Jobs**: Uses Laravel Horizon for queue management and calendar synchronization
 
-## Local Development (lerd)
-- This application runs locally on lerd at https://isalendar.test. Laravel Sail is NOT used locally; do not run `./vendor/bin/sail`.
-- Run commands directly, lerd provides them on PATH: `php artisan migrate`, `composer install`, `npm install`, `node --version`.
-- MySQL (`lerd-mysql`) and Redis (`lerd-redis`) are lerd services configured in `.env`.
-- The lerd `php` wrapper runs inside a container: it does not pass exported shell env vars through (put values in `.env`), and `127.0.0.1` inside it is not the host.
-- lerd's PHP CLI has `memory_limit=128M`. Some tests (e.g. `SaveUserPhotoTest`) need more: run the suite with `php -d memory_limit=-1 vendor/bin/pest` if it runs out of memory.
+## Local Development (Flock)
+- This application runs locally on Flock at https://isalendar.test. Laravel Sail is NOT used locally; do not run `./vendor/bin/sail`.
+- MariaDB (port 3306), Valkey (port 6379, used as Redis) and the mail catcher (SMTP on port 2525) are Flock services configured in `.env`.
+- Keep `DB_CONNECTION=mysql`, even though the local server is MariaDB. Laravel picks the schema dump by connection name and only `database/schema/mysql-schema.sql` exists, so migrating a new database fails with `mariadb`.
+- To rebuild the local database, run `php artisan migrate:fresh --seed --seeder=DeployerSeeder`. This deletes all local data. Without the seeder there are no roles, and creating the first user on `/setup` fails.
+- Loading the schema dump needs the `mysql` command. Flock ships it in `~/.local/share/flock/services/mariadb/<version>/bin`, which is not on PATH by default.
+- Calendar syncs are queued jobs, so nothing is imported unless `php artisan horizon` is running. Flock does not start it. The scheduled sync only runs in production, so use `php artisan app:synchronize:google` locally.
+- The test suite uses a separate database called `testing`, which must exist.
+- CI and production run MySQL 8.0, so avoid MariaDB-only SQL and treat CI as the final check.
+- If the tests run out of memory, use `php -d memory_limit=-1 vendor/bin/pest`.
 - **NPM Development Server**: Vite (`npm run dev`) is expected to be running. DO NOT run `npm run build` as changes are automatically hot-reloaded by Vite.
 
 ## Code Formatting

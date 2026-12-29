@@ -3,6 +3,7 @@ import Paginator from '@/Components/Tables/Paginator';
 import Table from '@/Components/Tables/Table';
 import Modal from '@/Components/UI/Modal';
 import ProviderLogo from '@/Components/UI/ProviderLogo';
+import { listTableFeatures } from '@/Utils/tableFeatures';
 import {
     CheckIcon,
     DocumentDuplicateIcon,
@@ -13,13 +14,7 @@ import {
     XMarkIcon,
 } from '@heroicons/react/24/solid';
 import { Link, router } from '@inertiajs/react';
-import {
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    useReactTable,
-} from '@tanstack/react-table';
+import { useTable } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
 
 const Index = ({ eventTemplates, calendars }) => {
@@ -124,7 +119,8 @@ const Index = ({ eventTemplates, calendars }) => {
         []
     );
 
-    const table = useReactTable({
+    const table = useTable({
+        features: listTableFeatures,
         data: eventTemplates,
         columns,
         state: {
@@ -135,10 +131,6 @@ const Index = ({ eventTemplates, calendars }) => {
         onSortingChange: setSorting,
         onColumnFiltersChange: setColumnFilters,
         onPaginationChange: setPagination,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
     });
 
     return (
