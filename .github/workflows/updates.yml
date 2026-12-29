@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version-file: .php-version
           extensions: pcntl, redis, intl, gd, zip, bcmath, pdo_mysql
@@ -67,7 +67,7 @@ jobs:
           coverage: none
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: 'npm'
@@ -150,7 +150,7 @@ jobs:
           done
 
       - name: Create a pull request
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           # With an UPDATES_TOKEN secret (fine-grained PAT with contents and pull-requests
           # write) the pull request triggers tests.yml and friends. With GITHUB_TOKEN it
