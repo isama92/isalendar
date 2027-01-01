@@ -21,12 +21,12 @@
         "spatie/laravel-permission": "^8.6.7",
         "spatie/laravel-queueable-action": "^2.17.1",
         "staudenmeir/eloquent-has-many-deep": "^1.22.1",
-        "symfony/html-sanitizer": "^8.2",
+        "symfony/html-sanitizer": "^8.2.2",
         "tightenco/ziggy": "^2.7",
         "torann/geoip": "^3.0.11"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^4.4.5",
+        "barryvdh/laravel-debugbar": "^4.4.6",
         "defstudio/pest-plugin-laravel-expectations": "^2.6.2",
         "driftingly/rector-laravel": "^2.7.3",
         "ergebnis/composer-normalize": "^2.59",
@@ -40,7 +40,7 @@
         "laravel/sail": "^1.72",
         "mockery/mockery": "^1.6.15",
         "nunomaduro/collision": "^8.10",
-        "pestphp/pest": "^5.3.7",
+        "pestphp/pest": "^5.5.0",
         "pestphp/pest-plugin-rector": "^5.1.0",
         "phpmd/phpmd": "^3.0",
         "phpstan/extension-installer": "^1.4.4",
